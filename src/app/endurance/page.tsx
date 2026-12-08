@@ -18,8 +18,8 @@ import CompetitionFormat from '@/components/endurance/CompetitionFormat';
 // ─────────────────────────────────────────────────────────────
 const EVENT = {
   edition: '3ª Edición',
-  date: 'Diciembre · por definir',
-  dateDetail: 'Segunda semana de diciembre. Anunciamos el día exacto en Instagram.',
+  date: 'Muy pronto',
+  dateDetail: 'La fecha se anuncia en los próximos días en Instagram. Ve entrenando.',
   // Cuando haya fecha confirmada, pon aquí la fecha y hora (hora de Venezuela) y aparece
   // la cuenta regresiva en el hero. Ejemplo: '2026-12-12T08:00:00-04:00'
   dateISO: null as string | null,
@@ -27,7 +27,8 @@ const EVENT = {
   reglamentoUrl: '/reglamento',
   // Dossier de patrocinio en /public/docs
   dossierUrl: '/docs/endurance-dossier-patrocinio-2026.pdf',
-  venue: 'Maracaibo, Zulia',
+  venue: 'Ecoland, Maracaibo',
+  venueDetail: 'Hotel · Restaurante · Gym. Sede oficial de la 3ª edición.',
   price: 20,
   whatsapp: '584126134013', // 0412-6134013
   whatsappLabel: '0412-613-4013',
@@ -236,7 +237,7 @@ export default function EndurancePage() {
           <div className="eal-container">
             <dl className="eal-facts">
               <div><dt>Fecha</dt><dd>{EVENT.date}<small>{EVENT.dateDetail}</small></dd></div>
-              <div><dt>Lugar</dt><dd>{EVENT.venue}</dd></div>
+              <div><dt>Lugar</dt><dd>{EVENT.venue}<small>{EVENT.venueDetail}</small></dd></div>
               <div><dt>Inscripción</dt><dd>${EVENT.price} · entran 4 personas</dd></div>
               <div><dt>Premios</dt><dd>Dinero, medalla y trofeo</dd></div>
             </dl>
