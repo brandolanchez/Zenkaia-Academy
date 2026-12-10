@@ -71,11 +71,11 @@ const CATEGORIES: Category[] = [
         name: 'Clasificatoria',
         athletes: 'Todos los inscritos',
         blocks: [
-          { work: '20 push ups + 30 s de chin over the bar' },
-          { work: '30 squats + 30 s de head below the bar' },
-          { work: '10 burpees + 30 s de chin over the bar' },
-          { work: '20 dips + 30 s de head below the bar' },
-          { work: '10 chin ups + 30 s de chin over the bar' },
+          { work: '20 push ups + 15 s de chin over the bar' },
+          { work: '30 squats + 15 s de head below the bar' },
+          { work: '10 burpees + 15 s de chin over the bar' },
+          { work: '20 dips + 15 s de head below the bar' },
+          { work: '10 chin ups + 15 s de chin over the bar' },
         ],
       },
       {
@@ -87,7 +87,7 @@ const CATEGORIES: Category[] = [
           { work: '20 dips + 10 chin ups + 20 squats' },
           { work: '15 dips + 10 pull ups + 20 squats' },
           { work: '10 push ups + 10 burpees + 20 squats' },
-          { work: '10 dips + 30 s de chin over the bar + 10 dips' },
+          { work: '10 dips + 15 s de chin over the bar + 10 dips' },
         ],
       },
       {
