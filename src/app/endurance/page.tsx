@@ -18,11 +18,11 @@ import CompetitionFormat from '@/components/endurance/CompetitionFormat';
 // ─────────────────────────────────────────────────────────────
 const EVENT = {
   edition: '3ª Edición',
-  date: 'Muy pronto',
-  dateDetail: 'La fecha se anuncia en los próximos días en Instagram. Ve entrenando.',
+  date: 'Sábado 9 de enero',
+  dateDetail: '2027 · Fecha confirmada. Horario por anunciar en Instagram.',
   // Cuando haya fecha confirmada, pon aquí la fecha y hora (hora de Venezuela) y aparece
   // la cuenta regresiva en el hero. Ejemplo: '2026-12-12T08:00:00-04:00'
-  dateISO: null as string | null,
+  dateISO: '2027-01-09T08:00:00-04:00' as string | null,
   // Enlace al reglamento completo. Vacío = "próximamente".
   reglamentoUrl: '/reglamento',
   // Dossier de patrocinio en /public/docs
@@ -168,7 +168,7 @@ const FAQ = [
   },
   {
     q: '¿A qué hora tengo que llegar?',
-    a: 'Una hora antes del inicio. El equipo de protocolo te recibe, verifica tu inscripción y te entrega tu pase; después pasas el chequeo médico y calientas. Si no estás a la hora del chequeo, quedas descalificado. La fecha y la hora exactas se anuncian en Instagram y en los grupos de cada club.',
+    a: 'Una hora antes del inicio. El equipo de protocolo te recibe, verifica tu inscripción y te entrega tu pase; después pasas el chequeo médico y calientas. Si no estás a la hora del chequeo, quedas descalificado. La hora exacta del chequeo se anuncia en Instagram y en los grupos de cada club.',
   },
   {
     q: '¿Qué tengo que llevar?',
@@ -394,7 +394,7 @@ export default function EndurancePage() {
           <div className="eal-container">
             <p className="eal-eyebrow">El día del evento</p>
             <h2 className="eal-display eal-h2">De la llegada al podio</h2>
-            <p className="eal-intro">Los horarios se publican con la fecha. El orden es este:</p>
+            <p className="eal-intro">Sábado 9 de enero de 2027 en Ecoland. Los horarios exactos se publican pronto en Instagram. El orden del día es este:</p>
             <ol className="eal-day-list">
               {DAY.map((d, i) => (
                 <li key={d.t}>
@@ -591,7 +591,7 @@ export default function EndurancePage() {
           <div className="eal-footer-brand">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/images/endurance/logo-nav.webp" alt="Endurance at the Limit" width={240} height={212} loading="lazy" />
-            <p>{EVENT.edition} · {EVENT.venue}</p>
+            <p>{EVENT.edition} · {EVENT.date} · {EVENT.venue}</p>
           </div>
           <div className="eal-footer-links">
             <a href="#inscripcion">Inscripción</a>

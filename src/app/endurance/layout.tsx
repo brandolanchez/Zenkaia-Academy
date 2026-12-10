@@ -17,10 +17,10 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://endurance.fortisworkout.org'),
   title: 'Endurance at the Limit · 3ª Edición | Competencia de calistenia en el Zulia',
   description:
-    'El reto de resistencia en calistenia del Zulia: circuitos contra el reloj, final de 3 atletas por categoría, tres jueces por atleta y premio en metálico. Inscripción $20, cupos limitados.',
+    'El reto de resistencia en calistenia del Zulia: sábado 9 de enero de 2027 en Ecoland, Maracaibo. Circuitos contra el reloj, final de 3 atletas por categoría, tres jueces por atleta y premio en metálico. Inscripción $20, cupos limitados.',
   openGraph: {
-    title: 'Endurance at the Limit · 3ª Edición',
-    description: 'Competencia de resistencia en calistenia del Estado Zulia. Inscripciones y patrocinios abiertos.',
+    title: 'Endurance at the Limit · 3ª Edición · 9 de enero',
+    description: 'Competencia de resistencia en calistenia del Estado Zulia. Sábado 9 de enero de 2027 en Ecoland, Maracaibo. Inscripciones y patrocinios abiertos.',
     url: 'https://endurance.fortisworkout.org',
     type: 'website',
   },
