@@ -37,8 +37,8 @@ const EVENT = {
   spotsPerCategory: 20, // cupos por categoría (Élite y Alfa Junior)
   // Inscripciones confirmadas. Pon aquí las cifras reales y cambia showRemaining a true
   // para mostrar "Solo quedan X cupos" con barras de progreso en toda la página.
-  sold: { elite: 0, junior: 0 },
-  showRemaining: false,
+  sold: { elite: 9, junior: 4 },
+  showRemaining: true,
 };
 
 const LEFT = {
