@@ -653,3 +653,411 @@ html.eal-shake .eal main { animation: eal-shake 0.24s linear; }
 @keyframes eal-ki-bar { from { box-shadow: 0 0 8px rgba(255, 170, 60, 0.7); } to { box-shadow: 0 0 22px rgba(255, 212, 92, 1), 0 0 4px #fff; } }
 
 .eal-dossier-btn { align-self: flex-start; }
+
+/* ═══════════════════════════════════════════════════
+   INVITACIONES OFICIALES (JUEZ · ORGANIZADOR · STAFF · PROTOCOLO)
+   ═══════════════════════════════════════════════════ */
+.eal-inv-page {
+    position: relative;
+    min-height: 100vh;
+    padding: 1.25rem 1.15rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #0a0d11;
+    overflow: hidden;
+}
+
+.eal-inv-topbar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--eal-muted);
+}
+.eal-inv-back {
+    text-decoration: none;
+    color: var(--eal-muted);
+    transition: color 0.18s;
+}
+.eal-inv-back:hover { color: var(--eal-text); }
+
+.eal-inv-shell {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Generador rápido para organizador */
+.eal-inv-builder {
+    background: rgba(20, 26, 33, 0.88);
+    border: 1px solid var(--eal-line-strong);
+    border-radius: 14px;
+    padding: 0.95rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    backdrop-filter: blur(12px);
+}
+.eal-inv-builder-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+.eal-inv-builder-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--inv-accent, var(--eal-orange));
+}
+.eal-inv-builder-hint {
+    font-size: 0.74rem;
+    color: var(--eal-muted);
+}
+
+.eal-inv-role-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+}
+.eal-inv-role-pill {
+    padding: 0.55rem 0.35rem;
+    border-radius: 8px;
+    border: 1px solid var(--eal-line-strong);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--eal-muted);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.16s, border-color 0.16s, color 0.16s;
+}
+.eal-inv-role-pill:hover {
+    color: var(--eal-text);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+.eal-inv-role-pill.is-active {
+    background: var(--pill-accent, var(--eal-orange));
+    border-color: var(--pill-accent, var(--eal-orange));
+    color: #0e1014;
+}
+
+.eal-inv-builder-row {
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+.eal-inv-field {
+    flex: 1 1 180px;
+}
+.eal-inv-field input,
+.eal-inv-inline-name input {
+    width: 100%;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--eal-line-strong);
+    background: rgba(9, 12, 16, 0.85);
+    color: var(--eal-text);
+    font: inherit;
+    font-size: 0.88rem;
+    outline: none;
+    transition: border-color 0.18s;
+}
+.eal-inv-field input:focus,
+.eal-inv-inline-name input:focus {
+    border-color: var(--inv-accent, var(--eal-orange));
+}
+.eal-inv-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+    border: 1px solid var(--eal-line-strong);
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--eal-text);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.16s, background 0.16s;
+}
+.eal-inv-mini-btn:hover {
+    border-color: var(--inv-accent, var(--eal-orange));
+    background: rgba(255, 255, 255, 0.1);
+}
+.eal-inv-mini-btn.is-wa {
+    background: rgba(37, 211, 102, 0.14);
+    border-color: rgba(37, 211, 102, 0.45);
+    color: #5ef096;
+}
+.eal-inv-mini-btn.is-wa:hover {
+    background: rgba(37, 211, 102, 0.24);
+}
+
+/* Card VIP Compacta */
+.eal-inv-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 1.5rem 1.45rem 1.35rem;
+    background: linear-gradient(165deg, #131920 0%, #0b0f14 68%, #0f1318 100%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.58),
+        0 0 0 1px rgba(var(--inv-accent-rgb, 226, 90, 42), 0.18) inset;
+    display: flex;
+    flex-direction: column;
+    gap: 1.15rem;
+}
+.eal-inv-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--inv-accent, var(--eal-orange)), transparent);
+}
+.eal-inv-card-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: -110px;
+    top: -140px;
+    background: radial-gradient(circle, rgba(var(--inv-accent-rgb, 226, 90, 42), 0.24), transparent 68%);
+    pointer-events: none;
+}
+
+.eal-inv-card-top {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+.eal-inv-logo {
+    width: 82px;
+    height: auto;
+    display: block;
+}
+.eal-inv-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.42rem 0.78rem;
+    border-radius: 6px;
+    background: var(--inv-accent, var(--eal-orange));
+    color: var(--inv-badge-text, #140a05);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.eal-inv-card-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+.eal-inv-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--inv-accent, var(--eal-orange));
+}
+.eal-inv-title {
+    font-size: clamp(2.55rem, 10vw, 3.35rem);
+    color: var(--eal-text);
+    letter-spacing: 0.02em;
+}
+.eal-inv-guest {
+    margin-top: 0.25rem;
+    padding: 0.7rem 0.9rem;
+    border-left: 3px solid var(--inv-accent, var(--eal-orange));
+    background: rgba(255, 255, 255, 0.035);
+    border-radius: 0 8px 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+.eal-inv-guest span {
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: var(--eal-muted);
+}
+.eal-inv-guest strong {
+    font-size: 1.65rem;
+    color: var(--inv-accent, var(--eal-orange));
+    word-break: break-word;
+}
+.eal-inv-msg {
+    margin-top: 0.2rem !important;
+    font-size: 0.96rem;
+    line-height: 1.5;
+    color: #d2d6dc;
+}
+
+.eal-inv-facts {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    padding-top: 0.95rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+.eal-inv-facts span {
+    display: block;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--eal-muted);
+    margin-bottom: 0.2rem;
+}
+.eal-inv-facts strong {
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--eal-text);
+}
+
+.eal-inv-card-foot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.eal-inv-ecoland {
+    height: 30px;
+    width: auto;
+    opacity: 0.92;
+}
+.eal-inv-handle {
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--eal-muted);
+}
+
+/* Input opcional inline cuando el link solo trae ?rol=... */
+.eal-inv-inline-name {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+.eal-inv-inline-name span {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--eal-muted);
+}
+
+/* Botones de acción */
+.eal-inv-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+.eal-inv-share-btn {
+    border-radius: 12px;
+    padding: 1.05rem 1.4rem;
+    background: var(--inv-accent, var(--eal-orange));
+    border-color: var(--inv-accent, var(--eal-orange));
+    color: var(--inv-badge-text, #140a05);
+}
+.eal-inv-share-btn:hover {
+    filter: brightness(1.08);
+    background: var(--inv-accent, var(--eal-orange));
+    border-color: var(--inv-accent, var(--eal-orange));
+}
+.eal-inv-sub-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+}
+.eal-inv-sec-btn {
+    border-radius: 10px;
+    padding: 0.78rem 0.7rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.8px;
+}
+.eal-inv-sec-btn.is-wa-ghost {
+    border-color: rgba(37, 211, 102, 0.38);
+    color: #79f2a7;
+}
+.eal-inv-sec-btn.is-wa-ghost:hover {
+    border-color: #25d366;
+    background: rgba(37, 211, 102, 0.12);
+}
+
+.eal-inv-status {
+    text-align: center;
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: #cdd3da;
+    padding: 0.55rem 0.8rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eal-inv-toggle-builder {
+    align-self: center;
+    margin-top: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: transparent;
+    border: none;
+    color: var(--eal-muted);
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    cursor: pointer;
+    opacity: 0.72;
+    transition: opacity 0.16s, color 0.16s;
+}
+.eal-inv-toggle-builder:hover {
+    opacity: 1;
+    color: var(--eal-text);
+}
+
+@media (max-width: 440px) {
+    .eal-inv-role-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .eal-inv-sub-actions { grid-template-columns: 1fr; }
+    .eal-inv-card { padding: 1.3rem 1.2rem 1.15rem; }
+}
