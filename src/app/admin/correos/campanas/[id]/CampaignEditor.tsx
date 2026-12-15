@@ -3,7 +3,7 @@
 import { useMemo, useRef, useState } from 'react';
 import { renderEmail, personalize, hasPhotoPlaceholder } from '@/lib/email/render';
 import { createClient } from '@/lib/supabase/client';
-import { saveCampaign, sendTest, sendNextBatch, audienceStatus, type CampaignInput } from '../actions';
+import { saveCampaign, sendTest, sendNextBatch, audienceStatus, type CampaignAttachment, type CampaignInput } from '../actions';
 
 type Campaign = {
   id: string;
@@ -16,6 +16,7 @@ type Campaign = {
   after_campaigns: string[] | null;
   wait_days: number | null;
   template: 'personal' | 'marca' | null;
+  attachments?: CampaignAttachment[] | null;
   status: 'draft' | 'sending' | 'sent';
   sent_at: string | null;
 };
@@ -67,6 +68,7 @@ export default function CampaignEditor({
     after_campaigns: campaign.after_campaigns ?? [],
     wait_days: campaign.wait_days ?? 0,
     template: campaign.template ?? 'personal',
+    attachments: Array.isArray(campaign.attachments) ? campaign.attachments : [],
   });
   const [limit, setLimit] = useState(30);
   const [dirty, setDirty] = useState(false);
@@ -234,6 +236,13 @@ export default function CampaignEditor({
           <input className="mail-title-input" value={form.name} onChange={e => update({ name: e.target.value })} disabled={locked} aria-label="Nombre de la campaña" />
           <span className={`mail-status mail-status-${status}`}>{status === 'draft' ? 'Borrador' : status === 'sending' ? 'Enviando' : 'Enviada'}</span>
         </div>
+
+        {(form.attachments?.length ?? 0) > 0 && (
+          <div className="mail-photo-note" style={{ borderColor: '#25d366', background: 'rgba(37, 211, 102, 0.08)' }}>
+            <strong>📎 Adjunto PDF incluido automáticamente en el envío:</strong>{' '}
+            {form.attachments!.map(a => a.filename).join(', ')}
+          </div>
+        )}
 
         <label className="mail-field">
           <span>Asunto</span>

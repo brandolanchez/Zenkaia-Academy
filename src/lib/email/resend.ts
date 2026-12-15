@@ -30,8 +30,23 @@ export async function sendEmail(email: OutgoingEmail): Promise<{ id: string }> {
   return { id: data.id };
 }
 
-// Hasta 100 correos por llamada.
+// Hasta 100 correos por llamada. Si algún correo lleva adjuntos, Resend exige usar /emails uno a uno.
 export async function sendBatch(emails: OutgoingEmail[]): Promise<{ ids: (string | null)[]; error?: string }> {
+  if (emails.some(e => e.attachments && e.attachments.length > 0)) {
+    const ids: (string | null)[] = [];
+    let lastError: string | undefined;
+    for (const email of emails) {
+      try {
+        const res = await sendEmail(email);
+        ids.push(res.id);
+      } catch (err) {
+        ids.push(null);
+        lastError = err instanceof Error ? err.message : 'Error enviando con adjunto';
+      }
+    }
+    return { ids, error: lastError };
+  }
+
   const res = await fetch(`${API}/emails/batch`, {
     method: 'POST',
     headers: { Authorization: `Bearer ${key()}`, 'Content-Type': 'application/json' },

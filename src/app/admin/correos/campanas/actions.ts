@@ -9,6 +9,8 @@ import { fromAddress } from '@/lib/email/config';
 
 const BATCH = 100;
 
+export type CampaignAttachment = { filename: string; path: string };
+
 export type CampaignInput = {
   name: string;
   subject: string;
@@ -19,7 +21,20 @@ export type CampaignInput = {
   after_campaigns: string[];
   wait_days: number;
   template: 'personal' | 'marca';
+  attachments?: CampaignAttachment[];
 };
+
+function parseAttachments(raw: unknown): CampaignAttachment[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(
+    (a): a is CampaignAttachment =>
+      Boolean(a) &&
+      typeof a === 'object' &&
+      typeof (a as CampaignAttachment).filename === 'string' &&
+      typeof (a as CampaignAttachment).path === 'string' &&
+      /^https:\/\//i.test((a as CampaignAttachment).path)
+  );
+}
 
 type Supa = Awaited<ReturnType<typeof requireAdmin>>['supabase'];
 type CampaignRow = { audience_tag: string | null; exclude_replied: boolean; after_campaigns: string[] | null; wait_days: number | null };
@@ -116,7 +131,8 @@ export async function sendTest(input: CampaignInput, to: string) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) throw new Error('Correo de prueba inválido.');
   const recipient = { name: 'María Pérez', company: 'Tu Empresa', email: to };
   const { html, text } = renderEmail({ body: input.body, preheader: input.preheader, template: input.template, recipient, unsubscribeUrl: unsubscribeUrl('00000000-0000-0000-0000-000000000000') });
-  await sendEmail({ to, subject: `[Prueba] ${personalize(input.subject, recipient)}`, html, text, reply_to: fromAddress() });
+  const attachments = parseAttachments(input.attachments);
+  await sendEmail({ to, subject: `[Prueba] ${personalize(input.subject, recipient)}`, html, text, reply_to: fromAddress(), attachments });
   return { ok: true };
 }
 
@@ -153,6 +169,8 @@ export async function sendNextBatch(id: string, max = BATCH) {
     return { sent: 0, failed: 0, remaining: 0 };
   }
 
+  const attachments = parseAttachments(c.attachments);
+
   const emails: OutgoingEmail[] = batch.map(ct => {
     const recipient = { name: ct.name, company: ct.company, email: ct.email };
     const { html, text } = renderEmail({ body: c.body, preheader: c.preheader, template: c.template, recipient, unsubscribeUrl: unsubscribeUrl(ct.unsubscribe_token) });
@@ -162,6 +180,7 @@ export async function sendNextBatch(id: string, max = BATCH) {
       html,
       text,
       reply_to: fromAddress(),
+      attachments: attachments.length ? attachments : undefined,
       headers: {
         'List-Unsubscribe': `<${oneClickUnsubscribeUrl(ct.unsubscribe_token)}>, <mailto:${fromAddress()}?subject=baja>`,
         'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click',
