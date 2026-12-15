@@ -113,7 +113,7 @@ async function generateStoryPngBlob(role: InviteRole, guestName: string): Promis
   ctx.fillRect(0, 0, W, H);
 
   const g2 = ctx.createRadialGradient(W / 2, 1620, 20, W / 2, 1620, 480);
-  g2.addColorStop(0, 'rgba(226, 90, 42, 0.14)');
+  g2.addColorStop(0, `rgba(${role.accentRgb}, 0.16)`);
   g2.addColorStop(1, 'rgba(9, 12, 16, 0)');
   ctx.fillStyle = g2;
   ctx.fillRect(0, 0, W, H);

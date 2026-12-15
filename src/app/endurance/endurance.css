@@ -741,6 +741,10 @@ html.eal-shake .eal main { animation: eal-shake 0.24s linear; }
 }
 .eal-inv-role-pill {
     flex: 1 1 112px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
     padding: 0.55rem 0.45rem;
     border-radius: 8px;
     border: 1px solid var(--eal-line-strong);
@@ -754,14 +758,26 @@ html.eal-shake .eal main { animation: eal-shake 0.24s linear; }
     cursor: pointer;
     transition: background 0.16s, border-color 0.16s, color 0.16s;
 }
+.eal-inv-role-pill::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--pill-accent, var(--eal-orange));
+    flex-shrink: 0;
+}
 .eal-inv-role-pill:hover {
     color: var(--eal-text);
-    border-color: rgba(255, 255, 255, 0.3);
+    border-color: var(--pill-accent, rgba(255, 255, 255, 0.3));
 }
 .eal-inv-role-pill.is-active {
     background: var(--pill-accent, var(--eal-orange));
     border-color: var(--pill-accent, var(--eal-orange));
     color: #0e1014;
+}
+.eal-inv-role-pill.is-active::before {
+    background: #0e1014;
+    opacity: 0.45;
 }
 
 .eal-inv-builder-row {
@@ -829,7 +845,7 @@ html.eal-shake .eal main { animation: eal-shake 0.24s linear; }
     border-radius: 20px;
     padding: 1.5rem 1.45rem 1.35rem;
     background: linear-gradient(165deg, #131920 0%, #0b0f14 68%, #0f1318 100%);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(var(--inv-accent-rgb, 226, 90, 42), 0.3);
     box-shadow:
         0 26px 64px rgba(0, 0, 0, 0.58),
         0 0 0 1px rgba(var(--inv-accent-rgb, 226, 90, 42), 0.18) inset;

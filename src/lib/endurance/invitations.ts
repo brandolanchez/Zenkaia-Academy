@@ -77,9 +77,9 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
       'Parte del comité organizador de la competencia de resistencia en calistenia del Zulia.',
     waInviteNote:
       'aquí tienes tu acreditación oficial como parte del comité organizador',
-    accent: '#e6a83a',
-    accentSoft: 'rgba(230, 168, 58, 0.16)',
-    accentRgb: '230, 168, 58',
+    accent: '#f5b942',
+    accentSoft: 'rgba(245, 185, 66, 0.16)',
+    accentRgb: '245, 185, 66',
     badgeText: '#161004',
   },
   staff: {
@@ -96,10 +96,10 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
       'Equipo oficial de operación y logística en tarima durante toda la competencia.',
     waInviteNote:
       'te enviamos tu acreditación oficial como parte del Staff de operación en tarima',
-    accent: '#5ea4e6',
-    accentSoft: 'rgba(94, 164, 230, 0.16)',
-    accentRgb: '94, 164, 230',
-    badgeText: '#08131f',
+    accent: '#818cf8',
+    accentSoft: 'rgba(129, 140, 248, 0.16)',
+    accentRgb: '129, 140, 248',
+    badgeText: '#0d0f24',
   },
   protocolo: {
     key: 'protocolo',
@@ -115,9 +115,9 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
       'Equipo oficial de protocolo, recepción y atención a atletas, marcas e invitados.',
     waInviteNote:
       'te enviamos tu acreditación oficial como parte del equipo de Protocolo y recepción',
-    accent: '#3ac28d',
-    accentSoft: 'rgba(58, 194, 141, 0.16)',
-    accentRgb: '58, 194, 141',
+    accent: '#34d399',
+    accentSoft: 'rgba(52, 211, 153, 0.16)',
+    accentRgb: '52, 211, 153',
     badgeText: '#061a12',
   },
   produccion: {
@@ -134,10 +134,10 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
       'Equipo oficial de producción audiovisual y cobertura visual de la 3.ª edición.',
     waInviteNote:
       'te enviamos tu acreditación oficial como parte del equipo de Producción audiovisual',
-    accent: '#a178f0',
-    accentSoft: 'rgba(161, 120, 240, 0.16)',
-    accentRgb: '161, 120, 240',
-    badgeText: '#120b1f',
+    accent: '#c084fc',
+    accentSoft: 'rgba(192, 132, 252, 0.16)',
+    accentRgb: '192, 132, 252',
+    badgeText: '#160924',
   },
   animador: {
     key: 'animador',
@@ -153,10 +153,10 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
       'Conducción y animación oficial en tarima durante toda la 3.ª edición.',
     waInviteNote:
       'te enviamos tu acreditación oficial como parte del equipo de Conducción y Animación',
-    accent: '#e85d75',
-    accentSoft: 'rgba(232, 93, 117, 0.16)',
-    accentRgb: '232, 93, 117',
-    badgeText: '#1c080c',
+    accent: '#fb7185',
+    accentSoft: 'rgba(251, 113, 133, 0.16)',
+    accentRgb: '251, 113, 133',
+    badgeText: '#1e080d',
   },
 };
 
