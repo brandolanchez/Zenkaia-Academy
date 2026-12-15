@@ -773,11 +773,11 @@ html.eal-shake .eal main { animation: eal-shake 0.24s linear; }
 .eal-inv-role-pill.is-active {
     background: var(--pill-accent, var(--eal-orange));
     border-color: var(--pill-accent, var(--eal-orange));
-    color: #0e1014;
+    color: var(--pill-text, #0e1014);
 }
 .eal-inv-role-pill.is-active::before {
-    background: #0e1014;
-    opacity: 0.45;
+    background: var(--pill-text, #0e1014);
+    opacity: 0.5;
 }
 
 .eal-inv-builder-row {

@@ -398,7 +398,12 @@ export default function InvitationCard({ initialRole, initialName, isPersonalize
                 role="tab"
                 aria-selected={roleKey === r.key}
                 className={`eal-inv-role-pill${roleKey === r.key ? ' is-active' : ''}`}
-                style={{ '--pill-accent': r.accent } as React.CSSProperties}
+                style={
+                  {
+                    '--pill-accent': r.accent,
+                    '--pill-text': r.badgeText,
+                  } as React.CSSProperties
+                }
                 onClick={() => setRoleKey(r.key)}
               >
                 {r.label}

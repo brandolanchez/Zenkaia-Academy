@@ -5,7 +5,8 @@ export type InviteRoleKey =
   | 'staff'
   | 'protocolo'
   | 'produccion'
-  | 'animador';
+  | 'animador'
+  | 'medico';
 
 export interface InviteRole {
   key: InviteRoleKey;
@@ -158,6 +159,25 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
     accentRgb: '251, 113, 133',
     badgeText: '#1e080d',
   },
+  medico: {
+    key: 'medico',
+    label: 'Equipo médico',
+    badge: 'Equipo médico',
+    guestLabel: 'Acreditación médica',
+    storyEyebrow: 'SALUD Y PRIMEROS AUXILIOS  ·  3.ª EDICIÓN',
+    storyTitle: 'EQUIPO MÉDICO',
+    headline: 'Acreditación oficial · Equipo médico',
+    message:
+      'La seguridad de cada atleta está por encima de cualquier marca. Contamos con tu criterio clínico para el chequeo previo y la atención durante toda la jornada.',
+    storyQuote:
+      'Equipo médico oficial. Chequeo previo y atención de primeros auxilios durante toda la competencia.',
+    waInviteNote:
+      'te enviamos tu acreditación oficial como parte del Equipo Médico',
+    accent: '#ef4444',
+    accentSoft: 'rgba(239, 68, 68, 0.16)',
+    accentRgb: '239, 68, 68',
+    badgeText: '#ffffff',
+  },
 };
 
 export const INVITE_ROLE_LIST: InviteRole[] = [
@@ -168,6 +188,7 @@ export const INVITE_ROLE_LIST: InviteRole[] = [
   INVITE_ROLES.protocolo,
   INVITE_ROLES.produccion,
   INVITE_ROLES.animador,
+  INVITE_ROLES.medico,
 ];
 
 export const INVITE_EVENT = {
@@ -207,6 +228,16 @@ export function normalizeRole(raw?: string | null): InviteRoleKey {
   }
   if (clean === 'animador' || clean === 'animadora' || clean === 'animacion' || clean === 'host' || clean === 'locutor') {
     return 'animador';
+  }
+  if (
+    clean === 'medico' ||
+    clean === 'medica' ||
+    clean === 'salud' ||
+    clean === 'paramedico' ||
+    clean === 'primeros-auxilios' ||
+    clean === 'equipo-medico'
+  ) {
+    return 'medico';
   }
   return 'juez';
 }
