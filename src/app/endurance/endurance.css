@@ -735,12 +735,13 @@ html.eal-shake .eal main { animation: eal-shake 0.24s linear; }
 }
 
 .eal-inv-role-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 0.4rem;
 }
 .eal-inv-role-pill {
-    padding: 0.55rem 0.35rem;
+    flex: 1 1 112px;
+    padding: 0.55rem 0.45rem;
     border-radius: 8px;
     border: 1px solid var(--eal-line-strong);
     background: rgba(255, 255, 255, 0.03);

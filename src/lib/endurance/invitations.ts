@@ -1,5 +1,6 @@
 export type InviteRoleKey =
   | 'juez'
+  | 'mesa'
   | 'organizador'
   | 'staff'
   | 'protocolo'
@@ -42,6 +43,25 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
     accentSoft: 'rgba(226, 90, 42, 0.16)',
     accentRgb: '226, 90, 42',
     badgeText: '#140a05',
+  },
+  mesa: {
+    key: 'mesa',
+    label: 'Mesa técnica',
+    badge: 'Mesa técnica',
+    guestLabel: 'Designación oficial',
+    storyEyebrow: 'JUEZ DE MESA TÉCNICA  ·  3.ª EDICIÓN',
+    storyTitle: 'MESA TÉCNICA',
+    headline: 'Designación oficial · Juez de mesa técnica',
+    message:
+      'La validez de los tiempos y el orden oficial de cada ronda descansan en el registro técnico. Te convocamos por tu precisión, enfoque y rigor en mesa.',
+    storyQuote:
+      'Juez de mesa técnica oficial. Control de tiempos, registro y trazabilidad en cada ronda.',
+    waInviteNote:
+      'te hacemos llegar tu designación oficial como Juez de Mesa Técnica',
+    accent: '#38bdf8',
+    accentSoft: 'rgba(56, 189, 248, 0.16)',
+    accentRgb: '56, 189, 248',
+    badgeText: '#071720',
   },
   organizador: {
     key: 'organizador',
@@ -142,6 +162,7 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
 
 export const INVITE_ROLE_LIST: InviteRole[] = [
   INVITE_ROLES.juez,
+  INVITE_ROLES.mesa,
   INVITE_ROLES.organizador,
   INVITE_ROLES.staff,
   INVITE_ROLES.protocolo,
@@ -168,6 +189,16 @@ export function normalizeRole(raw?: string | null): InviteRoleKey {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
   if (clean === 'arbitro' || clean === 'juez') return 'juez';
+  if (
+    clean === 'mesa' ||
+    clean === 'mesa-tecnica' ||
+    clean === 'mesatecnica' ||
+    clean === 'mesa tecnica' ||
+    clean === 'juez-mesa' ||
+    clean === 'tecnica'
+  ) {
+    return 'mesa';
+  }
   if (clean === 'organizador' || clean === 'org') return 'organizador';
   if (clean === 'staff') return 'staff';
   if (clean === 'protocolo') return 'protocolo';
