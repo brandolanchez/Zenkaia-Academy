@@ -11,6 +11,7 @@ export default function CorreosLayout({ children }: { children: React.ReactNode 
           <Link href="/admin/correos/contactos">Contactos</Link>
           <Link href="/admin/correos/campanas">Campañas</Link>
           <Link href="/admin/correos/bandeja">Bandeja</Link>
+          <Link href="/admin/correos/disparo">Disparo rápido</Link>
         </nav>
       </div>
       {children}
