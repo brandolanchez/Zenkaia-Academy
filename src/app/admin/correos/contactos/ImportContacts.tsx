@@ -5,7 +5,8 @@ import { importContacts, type ImportRow } from './actions';
 
 // Reconoce encabezados en español o inglés
 const HEADER_MAP: Record<string, keyof ImportRow> = {
-  email: 'email', correo: 'email', 'correo electronico': 'email', 'correo electrónico': 'email', 'e-mail': 'email', mail: 'email',
+  email: 'email', correo: 'email', 'correo electronico': 'email', 'correo electrónico': 'email',
+  correo_principal: 'email', correo_verificado: 'email', 'e-mail': 'email', mail: 'email',
   nombre: 'name', name: 'name', contacto: 'name', 'nombre completo': 'name',
   empresa: 'company', company: 'company', marca: 'company', compañia: 'company', compañía: 'company', negocio: 'company',
   telefono: 'phone', teléfono: 'phone', phone: 'phone', whatsapp: 'phone', celular: 'phone',

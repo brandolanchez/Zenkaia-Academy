@@ -209,14 +209,14 @@ ${pre}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;">
 <tr><td align="center" style="background:${C.ink};padding:28px 32px 22px;border-bottom:4px solid ${C.orange};">
 <a href="${PUBLIC_SITE_URL}" style="text-decoration:none;"><img src="${PUBLIC_SITE_URL}/images/endurance/logo-email.png" width="132" alt="Endurance at the Limit" style="display:block;border:0;width:132px;height:auto;margin:0 auto;"></a>
-<div style="font-family:${DISPLAY};font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;padding-top:14px;">3ª Edición · Maracaibo, Zulia</div>
+<div style="font-family:${DISPLAY};font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#ffffff;padding-top:14px;">3.ª Edición · 09 de enero · Ecoland, Maracaibo</div>
 </td></tr>
 <tr><td style="padding:34px 32px 18px;">
 ${bodyToHtml(body)}
 ${sig}
 </td></tr>
 <tr><td style="padding:18px 32px 26px;background:#f6f7f8;font-family:${BODY};font-size:12px;line-height:1.6;color:${C.faint};">
-Endurance at the Limit · Competencia de resistencia en calistenia · Maracaibo, Zulia<br>
+Endurance at the Limit · Sábado 09 de enero · Ecoland, Maracaibo<br>
 <a href="${PUBLIC_SITE_URL}" style="color:${C.faint};">endurance.fortisworkout.org</a>${unsub ? ' · ' + unsub : ''}
 </td></tr>
 </table>
@@ -235,7 +235,7 @@ ${bodyToHtml(body)}
 ${sig}
 </td></tr>
 <tr><td style="padding:22px 0 0;font-family:${BODY};font-size:12px;line-height:1.5;color:${C.faint};">
-Endurance at the Limit · Maracaibo, Zulia${unsub ? ' · ' + unsub : ''}
+Endurance at the Limit · 09 de enero · Ecoland, Maracaibo${unsub ? ' · ' + unsub : ''}
 </td></tr>
 </table>
 </td></tr>
