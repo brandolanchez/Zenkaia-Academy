@@ -167,7 +167,7 @@ async function generateStoryPngBlob(role: InviteRole, guestName: string): Promis
   }
 
   // Role Eyebrow Pill
-  const pillW = 540;
+  const pillW = 660;
   const pillH = 54;
   const pillX = (W - pillW) / 2;
   const pillY = 678;
@@ -180,8 +180,8 @@ async function generateStoryPngBlob(role: InviteRole, guestName: string): Promis
   ctx.stroke();
 
   ctx.fillStyle = role.accent;
-  ctx.font = `800 22px ${sansFont}`;
-  drawTrackedCenter(ctx, role.storyEyebrow, W / 2, pillY + pillH / 2 + 1, 3.4);
+  ctx.font = `800 21px ${sansFont}`;
+  drawTrackedCenter(ctx, role.storyEyebrow, W / 2, pillY + pillH / 2 + 1, 2.8);
 
   // Hero Role Title in Anton
   ctx.fillStyle = '#f5f2ec';
@@ -201,7 +201,7 @@ async function generateStoryPngBlob(role: InviteRole, guestName: string): Promis
   if (cleanName) {
     ctx.fillStyle = 'rgba(163, 167, 171, 0.9)';
     ctx.font = `700 22px ${sansFont}`;
-    drawTrackedCenter(ctx, 'INVITADO OFICIAL', W / 2, 964, 5.0);
+    drawTrackedCenter(ctx, role.guestLabel.toUpperCase(), W / 2, 964, 4.6);
 
     const upperName = cleanName.toUpperCase();
     let nameSize = 74;
@@ -218,11 +218,11 @@ async function generateStoryPngBlob(role: InviteRole, guestName: string): Promis
     nextY = 1004;
   }
 
-  // Short 2-line message
-  ctx.fillStyle = 'rgba(245, 242, 236, 0.86)';
+  // Prestige 2-line Story statement (shows their followers why they were hand-picked)
+  ctx.fillStyle = 'rgba(245, 242, 236, 0.88)';
   ctx.font = `600 32px ${sansFont}`;
   ctx.textAlign = 'center';
-  const msgLines = wrapText(ctx, role.message, W - 240);
+  const msgLines = wrapText(ctx, role.storyQuote, W - 230);
   msgLines.forEach((line, i) => {
     ctx.fillText(line, W / 2, nextY + i * 46);
   });
@@ -293,9 +293,9 @@ export default function InvitationCard({ initialRole, initialName, isPersonalize
 
   const sendInviteWaHref = useMemo(() => {
     const greeting = displayName ? `Hola ${displayName}, ` : 'Hola, ';
-    const text = `${greeting}te envío tu invitación oficial como ${role.badge} para la 3.ª edición de Endurance at the Limit (sábado 09 de enero en Ecoland, Maracaibo). Ábrela aquí y compártela en tu historia si te animas: ${inviteUrl}`;
+    const text = `${greeting}${role.waInviteNote} de Endurance at the Limit (sábado 09 de enero en Ecoland, Maracaibo). Abre tu pase oficial aquí y compártelo en tu historia: ${inviteUrl}`;
     return `https://wa.me/?text=${encodeURIComponent(text)}`;
-  }, [displayName, role.badge, inviteUrl]);
+  }, [displayName, role.waInviteNote, inviteUrl]);
 
   const triggerDownload = useCallback((blob: Blob, filename: string) => {
     const url = URL.createObjectURL(blob);
@@ -456,7 +456,7 @@ export default function InvitationCard({ initialRole, initialName, isPersonalize
 
           {displayName && (
             <div className="eal-inv-guest">
-              <span>Invitado oficial</span>
+              <span>{role.guestLabel}</span>
               <strong className="eal-display">{displayName}</strong>
             </div>
           )}

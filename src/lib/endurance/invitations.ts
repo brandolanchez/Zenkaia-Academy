@@ -4,10 +4,13 @@ export interface InviteRole {
   key: InviteRoleKey;
   label: string;
   badge: string;
+  guestLabel: string;
   storyEyebrow: string;
   storyTitle: string;
   headline: string;
   message: string;
+  storyQuote: string;
+  waInviteNote: string;
   accent: string;
   accentSoft: string;
   accentRgb: string;
@@ -19,10 +22,16 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
     key: 'juez',
     label: 'Juez',
     badge: 'Juez oficial',
-    storyEyebrow: 'PANEL DE ARBITRAJE · 3.ª EDICIÓN',
+    guestLabel: 'Designación oficial',
+    storyEyebrow: 'PANEL OFICIAL DE JUECES  ·  3.ª EDICIÓN',
     storyTitle: 'JUEZ OFICIAL',
-    headline: 'Invitación oficial al panel de jueces',
-    message: 'Tu criterio cuida el estándar de cada repetición. Contamos contigo en tarima.',
+    headline: 'Designación oficial · Panel de jueces',
+    message:
+      'El nivel de una competencia se define en el criterio de su jurado. Te convocamos por tu rigor técnico y tu trayectoria en la disciplina.',
+    storyQuote:
+      'Miembro del panel oficial de jueces. Rigor técnico y criterio en cada evaluación.',
+    waInviteNote:
+      'te hacemos llegar tu designación oficial como miembro del panel de jueces',
     accent: '#e25a2a',
     accentSoft: 'rgba(226, 90, 42, 0.16)',
     accentRgb: '226, 90, 42',
@@ -32,10 +41,16 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
     key: 'organizador',
     label: 'Organizador',
     badge: 'Organizador',
-    storyEyebrow: 'EQUIPO ORGANIZADOR · 3.ª EDICIÓN',
+    guestLabel: 'Comité organizador',
+    storyEyebrow: 'COMITÉ ORGANIZADOR  ·  3.ª EDICIÓN',
     storyTitle: 'ORGANIZADOR',
-    headline: 'Invitación oficial · Equipo organizador',
-    message: 'Detrás de cada ronda hay un equipo que hace que todo salga impecable.',
+    headline: 'Acreditación oficial · Comité organizador',
+    message:
+      'Detrás de cada edición hay un equipo que cuida cada detalle. Gracias por liderar la organización de esta tercera edición.',
+    storyQuote:
+      'Parte del comité organizador de la competencia de resistencia en calistenia del Zulia.',
+    waInviteNote:
+      'aquí tienes tu acreditación oficial como parte del comité organizador',
     accent: '#e6a83a',
     accentSoft: 'rgba(230, 168, 58, 0.16)',
     accentRgb: '230, 168, 58',
@@ -45,10 +60,16 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
     key: 'staff',
     label: 'Staff',
     badge: 'Staff oficial',
-    storyEyebrow: 'PARTE DEL EQUIPO · 3.ª EDICIÓN',
+    guestLabel: 'Staff oficial',
+    storyEyebrow: 'OPERACIÓN Y LOGÍSTICA  ·  3.ª EDICIÓN',
     storyTitle: 'STAFF OFICIAL',
-    headline: 'Invitación oficial · Staff de competencia',
-    message: 'El orden, el ritmo y la logística en tarima pasan por tus manos. Contamos contigo.',
+    headline: 'Acreditación oficial · Staff de competencia',
+    message:
+      'La operación en tarima exige orden, puntualidad y criterio. Contamos con tu trabajo para que cada ronda se desarrolle de forma impecable.',
+    storyQuote:
+      'Equipo oficial de operación y logística en tarima durante toda la competencia.',
+    waInviteNote:
+      'te enviamos tu acreditación oficial como parte del Staff de operación en tarima',
     accent: '#5ea4e6',
     accentSoft: 'rgba(94, 164, 230, 0.16)',
     accentRgb: '94, 164, 230',
@@ -58,10 +79,16 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
     key: 'protocolo',
     label: 'Protocolo',
     badge: 'Protocolo',
-    storyEyebrow: 'RECEPCIÓN Y ACCESO · 3.ª EDICIÓN',
+    guestLabel: 'Protocolo oficial',
+    storyEyebrow: 'PROTOCOLO Y RECEPCIÓN  ·  3.ª EDICIÓN',
     storyTitle: 'PROTOCOLO',
-    headline: 'Invitación oficial · Equipo de protocolo',
-    message: 'Eres la primera cara de Endurance para atletas, acompañantes y marcas aliadas.',
+    headline: 'Acreditación oficial · Protocolo y recepción',
+    message:
+      'La atención a atletas, aliados e invitados refleja la seriedad del evento. Confiamos en tu criterio para recibirlos con el mejor estándar.',
+    storyQuote:
+      'Equipo oficial de protocolo, recepción y atención a atletas, marcas e invitados.',
+    waInviteNote:
+      'te enviamos tu acreditación oficial como parte del equipo de Protocolo y recepción',
     accent: '#3ac28d',
     accentSoft: 'rgba(58, 194, 141, 0.16)',
     accentRgb: '58, 194, 141',
