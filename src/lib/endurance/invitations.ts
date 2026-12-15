@@ -1,4 +1,10 @@
-export type InviteRoleKey = 'juez' | 'organizador' | 'staff' | 'protocolo';
+export type InviteRoleKey =
+  | 'juez'
+  | 'organizador'
+  | 'staff'
+  | 'protocolo'
+  | 'produccion'
+  | 'animador';
 
 export interface InviteRole {
   key: InviteRoleKey;
@@ -94,6 +100,44 @@ export const INVITE_ROLES: Record<InviteRoleKey, InviteRole> = {
     accentRgb: '58, 194, 141',
     badgeText: '#061a12',
   },
+  produccion: {
+    key: 'produccion',
+    label: 'Producción',
+    badge: 'Producción AV',
+    guestLabel: 'Equipo de producción',
+    storyEyebrow: 'PRODUCCIÓN AUDIOVISUAL  ·  3.ª EDICIÓN',
+    storyTitle: 'PRODUCCIÓN',
+    headline: 'Acreditación oficial · Producción audiovisual',
+    message:
+      'La calidad visual de un evento define cómo se recuerda. Confiamos en tu criterio técnico para documentar cada ronda con estándar profesional.',
+    storyQuote:
+      'Equipo oficial de producción audiovisual y cobertura visual de la 3.ª edición.',
+    waInviteNote:
+      'te enviamos tu acreditación oficial como parte del equipo de Producción audiovisual',
+    accent: '#a178f0',
+    accentSoft: 'rgba(161, 120, 240, 0.16)',
+    accentRgb: '161, 120, 240',
+    badgeText: '#120b1f',
+  },
+  animador: {
+    key: 'animador',
+    label: 'Animación',
+    badge: 'Animación oficial',
+    guestLabel: 'Conducción oficial',
+    storyEyebrow: 'CONDUCCIÓN Y ANIMACIÓN  ·  3.ª EDICIÓN',
+    storyTitle: 'ANIMACIÓN',
+    headline: 'Acreditación oficial · Conducción y animación',
+    message:
+      'Conducir el ritmo de una competencia exige presencia, criterio y dominio de escena. Contamos con tu voz para guiar cada ronda ante el público.',
+    storyQuote:
+      'Conducción y animación oficial en tarima durante toda la 3.ª edición.',
+    waInviteNote:
+      'te enviamos tu acreditación oficial como parte del equipo de Conducción y Animación',
+    accent: '#e85d75',
+    accentSoft: 'rgba(232, 93, 117, 0.16)',
+    accentRgb: '232, 93, 117',
+    badgeText: '#1c080c',
+  },
 };
 
 export const INVITE_ROLE_LIST: InviteRole[] = [
@@ -101,6 +145,8 @@ export const INVITE_ROLE_LIST: InviteRole[] = [
   INVITE_ROLES.organizador,
   INVITE_ROLES.staff,
   INVITE_ROLES.protocolo,
+  INVITE_ROLES.produccion,
+  INVITE_ROLES.animador,
 ];
 
 export const INVITE_EVENT = {
@@ -116,11 +162,21 @@ export const INVITE_EVENT = {
 };
 
 export function normalizeRole(raw?: string | null): InviteRoleKey {
-  const clean = (raw || '').trim().toLowerCase();
-  if (clean === 'arbitro' || clean === 'árbitro' || clean === 'juez') return 'juez';
+  const clean = (raw || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+  if (clean === 'arbitro' || clean === 'juez') return 'juez';
   if (clean === 'organizador' || clean === 'org') return 'organizador';
   if (clean === 'staff') return 'staff';
   if (clean === 'protocolo') return 'protocolo';
+  if (clean === 'produccion' || clean === 'audiovisual' || clean === 'media' || clean === 'prensa') {
+    return 'produccion';
+  }
+  if (clean === 'animador' || clean === 'animadora' || clean === 'animacion' || clean === 'host' || clean === 'locutor') {
+    return 'animador';
+  }
   return 'juez';
 }
 
