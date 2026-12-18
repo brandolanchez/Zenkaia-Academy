@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import Navbar from '@/components/Navbar'
-import { LayoutDashboard, Users, BookOpen, CreditCard, Mail } from 'lucide-react'
+import { LayoutDashboard, Users, BookOpen, CreditCard, Mail, Trophy } from 'lucide-react'
 
 export default async function AdminLayout({
   children,
@@ -47,6 +47,9 @@ export default async function AdminLayout({
             </Link>
             <Link href="/admin/correos" className="admin-nav-link">
               <Mail size={18} /> Correos
+            </Link>
+            <Link href="/admin/atletas" className="admin-nav-link">
+              <Trophy size={18} /> Atletas
             </Link>
           </nav>
         </aside>

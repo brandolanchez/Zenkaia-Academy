@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PaymentQrs from '@/components/endurance/PaymentQrs';
+import { getSpotsLeft, type SpotCounts } from '@/lib/endurance/spots';
 
 // La página también responde en zenkai.fortisworkout.org/endurance: la canónica le dice a Google cuál es la oficial.
 export const metadata: Metadata = {
@@ -35,31 +36,30 @@ const EVENT = {
   instagram: '@fortisworkout',
   instagramUrl: 'https://www.instagram.com/fortisworkout/',
   spotsPerCategory: 20, // cupos por categoría (Élite y Alfa Junior)
-  // Inscripciones confirmadas. Pon aquí las cifras reales y cambia showRemaining a true
-  // para mostrar "Solo quedan X cupos" con barras de progreso en toda la página.
-  sold: { elite: 9, junior: 4 },
+  // Los inscritos se leen en vivo de Supabase (tabla endurance_athletes).
+  // Se registran en zenkai.fortisworkout.org/admin/atletas y el contador baja solo.
   showRemaining: true,
 };
 
-const LEFT = {
-  elite: Math.max(EVENT.spotsPerCategory - EVENT.sold.elite, 0),
-  junior: Math.max(EVENT.spotsPerCategory - EVENT.sold.junior, 0),
-};
+// La página se regenera cada minuto (y al instante cuando registras un atleta).
+export const revalidate = 60;
+
+type Left = SpotCounts;
 
 const N = EVENT.spotsPerCategory;
-const SPOTS_LINE = EVENT.showRemaining
+const spotsLine = (LEFT: Left) => EVENT.showRemaining
   ? `Solo quedan ${LEFT.elite} cupos en Élite y ${LEFT.junior} en Alfa Junior.`
   : `Solo ${N} cupos por categoría. Se asignan por orden de pago confirmado.`;
 
-const SPOTS = [
-  { name: 'Élite', left: LEFT.elite, sold: EVENT.sold.elite },
-  { name: 'Alfa Junior', left: LEFT.junior, sold: EVENT.sold.junior },
+const spotsFor = (LEFT: Left) => [
+  { name: 'Élite', left: LEFT.elite, sold: N - LEFT.elite },
+  { name: 'Alfa Junior', left: LEFT.junior, sold: N - LEFT.junior },
 ];
 
-function SpotsLeft() {
+function SpotsLeft({ left }: { left: Left }) {
   return (
     <div className="eal-spots">
-      {SPOTS.map(c => (
+      {spotsFor(left).map(c => (
         <div key={c.name} className="eal-spot">
           <div className="eal-spot-head">
             <span>{c.name}</span>
@@ -135,7 +135,7 @@ const INCLUDES = [
   'Premio en metálico, medalla y trofeo para los ganadores',
 ];
 
-const FAQ = [
+const faqFor = (LEFT: Left) => [
   {
     q: '¿En qué categoría me inscribo?',
     a: 'Eliges tu categoría al inscribirte: Élite, la de mayor nivel, o Alfa Junior, para quienes están empezando a competir. Si entrenas en Fortis Workout, la decide tu capitán. Si vienes de otro club o del interior, la eliges tú según tu nivel. Las dos categorías empiezan en la clasificatoria.',
@@ -184,7 +184,10 @@ const FAQ = [
   },
 ];
 
-export default function EndurancePage() {
+export default async function EndurancePage() {
+  const LEFT = await getSpotsLeft();
+  const SPOTS_LINE = spotsLine(LEFT);
+  const FAQ = faqFor(LEFT);
   return (
     <>
       {/* NAV */}
@@ -425,7 +428,7 @@ export default function EndurancePage() {
             <p className="eal-intro">
               Son {N} cupos por categoría. Tu cupo queda reservado cuando confirmamos tu comprobante, no antes. Cuando una categoría se llena, se cierra.
             </p>
-            {EVENT.showRemaining && <SpotsLeft />}
+            {EVENT.showRemaining && <SpotsLeft left={LEFT} />}
 
             <div className="eal-register">
               {/* Ticket */}
