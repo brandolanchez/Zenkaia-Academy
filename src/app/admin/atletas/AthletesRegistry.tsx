@@ -25,7 +25,6 @@ const EMPTY_FORM = {
   full_name: '',
   cedula: '',
   phone: '',
-  instagram: '',
   club: '',
   payment_ref: '',
   notes: '',
@@ -53,7 +52,6 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
     full_name: '',
     cedula: '',
     phone: '',
-    instagram: '',
     club: '',
     payment_ref: '',
     notes: '',
@@ -77,7 +75,6 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
       a.full_name.toLowerCase().includes(q) ||
       (a.cedula || '').toLowerCase().includes(q) ||
       (a.club || '').toLowerCase().includes(q) ||
-      (a.instagram || '').toLowerCase().includes(q) ||
       (a.payment_ref || '').toLowerCase().includes(q)
     );
   });
@@ -87,14 +84,14 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
     setError(null);
     setNotice(null);
     startTransition(async () => {
-      try {
-        const created = await registerAthlete(form);
-        setForm(f => ({ ...EMPTY_FORM, category: f.category }));
-        setNotice(`Atleta registrado con dorsal #${formatBib(created.bib_number)} en ${BIB_RANGES[created.category as Category].label}.`);
-        router.refresh();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'No se pudo registrar.');
+      const res = await registerAthlete(form);
+      if (!res.ok) {
+        setError(res.error);
+        return;
       }
+      setForm(f => ({ ...EMPTY_FORM, category: f.category }));
+      setNotice(`Atleta registrado con dorsal #${formatBib(res.data.bib_number)} en ${BIB_RANGES[res.data.category].label}.`);
+      router.refresh();
     });
   }
 
@@ -104,7 +101,6 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
       full_name: a.full_name,
       cedula: a.cedula || '',
       phone: a.phone || '',
-      instagram: a.instagram || '',
       club: a.club || '',
       payment_ref: a.payment_ref || '',
       notes: a.notes || '',
@@ -116,14 +112,14 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
   function saveEdit(id: string) {
     setError(null);
     startTransition(async () => {
-      try {
-        await updateAthlete(id, editDraft);
-        setEditingId(null);
-        setNotice('Datos del atleta actualizados.');
-        router.refresh();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'No se pudo actualizar.');
+      const res = await updateAthlete(id, editDraft);
+      if (!res.ok) {
+        setError(res.error);
+        return;
       }
+      setEditingId(null);
+      setNotice('Datos del atleta actualizados.');
+      router.refresh();
     });
   }
 
@@ -134,18 +130,18 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
     setError(null);
     setNotice(null);
     startTransition(async () => {
-      try {
-        await deleteAthlete(a.id);
-        setNotice(`Dorsal #${formatBib(a.bib_number)} liberado.`);
-        router.refresh();
-      } catch (err) {
-        setError(err instanceof Error ? err.message : 'No se pudo eliminar.');
+      const res = await deleteAthlete(a.id);
+      if (!res.ok) {
+        setError(res.error);
+        return;
       }
+      setNotice(`Dorsal #${formatBib(a.bib_number)} liberado.`);
+      router.refresh();
     });
   }
 
   function exportCsv() {
-    const header = ['Dorsal', 'Categoria', 'Nombre', 'Cedula', 'Telefono', 'Instagram', 'Club', 'Ref_Pago', 'Notas'];
+    const header = ['Dorsal', 'Categoria', 'Nombre', 'Cedula', 'Telefono', 'Club', 'Ref_Pago', 'Notas'];
     const escape = (v: string | number | null) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const rows = initialAthletes.map(a => [
       formatBib(a.bib_number),
@@ -153,7 +149,6 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
       a.full_name,
       a.cedula,
       a.phone,
-      a.instagram,
       a.club,
       a.payment_ref,
       a.notes,
@@ -261,15 +256,6 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
           </label>
 
           <label className="atl-field">
-            <span>Instagram</span>
-            <input
-              placeholder="Ej. @atleta"
-              value={form.instagram}
-              onChange={e => setForm({ ...form, instagram: e.target.value })}
-            />
-          </label>
-
-          <label className="atl-field">
             <span>Club / Procedencia</span>
             <input
               placeholder="Ej. Fortis Workout / Independiente"
@@ -358,7 +344,7 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
                   <th>Categoría</th>
                   <th>Atleta</th>
                   <th>Cédula / Tel.</th>
-                  <th>Club / IG</th>
+                  <th>Club</th>
                   <th>Pago / Notas</th>
                   <th style={{ textAlign: 'right' }}>Acciones</th>
                 </tr>
@@ -402,15 +388,9 @@ export default function AthletesRegistry({ initialAthletes }: { initialAthletes:
                       </td>
                       <td>
                         {isEd ? (
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-                            <input className="atl-inline-in" placeholder="Club" value={editDraft.club} onChange={e => setEditDraft({ ...editDraft, club: e.target.value })} />
-                            <input className="atl-inline-in" placeholder="Instagram" value={editDraft.instagram} onChange={e => setEditDraft({ ...editDraft, instagram: e.target.value })} />
-                          </div>
+                          <input className="atl-inline-in" placeholder="Club" value={editDraft.club} onChange={e => setEditDraft({ ...editDraft, club: e.target.value })} />
                         ) : (
-                          <div className="atl-cell-stack">
-                            <span>{a.club || '—'}</span>
-                            <span className="atl-muted">{a.instagram || '—'}</span>
-                          </div>
+                          <span>{a.club || '—'}</span>
                         )}
                       </td>
                       <td>
